@@ -1,20 +1,52 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Github, User2, FolderKanban, Lightbulb, Cpu } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ChevronLeft, ChevronRight, Github, LayoutDashboard, User2, FolderKanban, Lightbulb, Cpu } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useSidebarContext } from "@/context/SidebarContext";
 
 const menuItems = [
-  { key: "nav.profile", icon: User2 },
-  { key: "nav.projects", icon: FolderKanban },
-  { key: "nav.buz-insights", icon: Lightbulb },
-  { key: "nav.tech-review", icon: Cpu },
+  { key: "nav.dashboard", icon: LayoutDashboard, href: "/" },
+  { key: "nav.profile", icon: User2, href: "/profile" },
+  { key: "nav.projects", icon: FolderKanban, href: "/projects" },
+  { key: "nav.buz-insights", icon: Lightbulb, href: "/buz-insights" },
+  { key: "nav.tech-review", icon: Cpu, href: "/tech-review" },
 ];
+
+function MenuItem({ item, collapsed }: { item: typeof menuItems[0]; collapsed: boolean }) {
+  const pathname = usePathname();
+  const isActive = pathname === item.href;
+  const { t } = useLanguage();
+
+  return (
+    <Link href={item.href}>
+      <motion.div
+        className={`w-full flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-50 transition-colors text-left group ${isActive ? "bg-gray-50" : ""}`}
+        whileHover={{ x: 4 }}
+        whileTap={{ scale: 0.98 }}
+      >
+        <item.icon className={`w-5 h-5 shrink-0 transition-colors ${isActive ? "text-[#FF5722]" : "text-gray-500 group-hover:text-[#FF5722]"}`} />
+        <AnimatePresence mode="wait">
+          {!collapsed && (
+            <motion.span
+              initial={{ opacity: 0, width: 0 }}
+              animate={{ opacity: 1, width: "auto" }}
+              exit={{ opacity: 0, width: 0 }}
+              className={`text-sm font-medium whitespace-nowrap overflow-hidden ${isActive ? "text-[#FF5722]" : "text-gray-700 group-hover:text-[#FF5722]"}`}
+            >
+              {t(item.key)}
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </motion.div>
+    </Link>
+  );
+}
 
 export default function Sidebar() {
   const { collapsed, setCollapsed } = useSidebarContext();
-  const { t } = useLanguage();
 
   return (
     <motion.aside
@@ -55,26 +87,7 @@ export default function Sidebar() {
       {/* Navigation */}
       <nav className="flex-1 p-3 space-y-2 overflow-y-auto">
         {menuItems.map((item) => (
-          <motion.button
-            key={item.key}
-            className="w-full flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-50 transition-colors text-left group"
-            whileHover={{ x: 4 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            <item.icon className="w-5 h-5 text-gray-500 group-hover:text-[#FF5722] transition-colors shrink-0" />
-            <AnimatePresence mode="wait">
-              {!collapsed && (
-                <motion.span
-                  initial={{ opacity: 0, width: 0 }}
-                  animate={{ opacity: 1, width: "auto" }}
-                  exit={{ opacity: 0, width: 0 }}
-                  className="text-sm font-medium text-gray-700 group-hover:text-[#FF5722] whitespace-nowrap overflow-hidden"
-                >
-                  {t(item.key)}
-                </motion.span>
-              )}
-            </AnimatePresence>
-          </motion.button>
+          <MenuItem key={item.key} item={item} collapsed={collapsed} />
         ))}
       </nav>
 

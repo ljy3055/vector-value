@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
-import { User2, FolderKanban, Lightbulb, Cpu, MapPin, Calendar } from "lucide-react";
+import { User2, FolderKanban, Lightbulb, Cpu, MapPin, Calendar, ArrowRight } from "lucide-react";
 
 // SVG Wave Component for vector feel
 function VectorWave() {
@@ -61,7 +62,8 @@ export default function Home() {
       key: "profile",
       title: t("bento.profile"),
       icon: User2,
-      colSpan: "col-span-12 md:col-span-7",
+      href: "/profile",
+      gridCol: "7",
       content: (
         <div className="flex flex-col h-full justify-between">
           <div>
@@ -71,7 +73,7 @@ export default function Home() {
               </div>
               <div>
                 <h3 className="text-lg font-bold text-gray-900">{t("profile.name")}</h3>
-                <p className="text-gray-500 text-xs">{language === "en" ? "Mechatronics Engineering" : "机械电子工程"}</p>
+                <p className="text-gray-500 text-xs">{language === "en" ? "Mechanical Engineering" : "机械设计制造及其自动化"}</p>
                 <p className="text-gray-400 text-xs">{t("profile.school")}</p>
               </div>
             </div>
@@ -96,7 +98,8 @@ export default function Home() {
       key: "projects",
       title: t("bento.projects"),
       icon: FolderKanban,
-      colSpan: "col-span-12 md:col-span-5",
+      href: "/projects",
+      gridCol: "5",
       content: (
         <div className="h-full flex flex-col justify-between">
           <div>
@@ -114,7 +117,8 @@ export default function Home() {
       key: "buz-insights",
       title: t("bento.buz-insights"),
       icon: Lightbulb,
-      colSpan: "col-span-12 md:col-span-5",
+      href: "/buz-insights",
+      gridCol: "5",
       content: (
         <div className="h-full flex items-center justify-center">
           <p className="text-gray-400 text-xs">
@@ -127,7 +131,8 @@ export default function Home() {
       key: "tech-review",
       title: t("bento.tech-review"),
       icon: Cpu,
-      colSpan: "col-span-12 md:col-span-7",
+      href: "/tech-review",
+      gridCol: "7",
       content: (
         <div className="h-full flex flex-col justify-between relative">
           <div className="flex flex-wrap gap-1.5">
@@ -149,23 +154,34 @@ export default function Home() {
   ];
 
   return (
-    <div className="h-full grid grid-cols-12 gap-6">
+    <div
+      className="h-full w-full"
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(12, 1fr)",
+        gap: "1.5rem",
+      }}
+    >
       {bentoItems.map((item, index) => (
-        <motion.div
-          key={item.key}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: index * 0.1 }}
-          className={`${item.colSpan} bg-white rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col overflow-hidden`}
-        >
-          <div className="flex items-center gap-2.5 mb-3">
-            <div className="w-8 h-8 bg-[#F4F7F6] rounded-lg flex items-center justify-center">
-              <item.icon className="w-4 h-4 text-[#FF5722]" />
+        <Link key={item.key} href={item.href} className="block" style={{ gridColumn: `span ${item.gridCol} / span ${item.gridCol}` }}>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.1 }}
+            className="bg-white rounded-3xl p-6 shadow-sm hover:shadow-md transition-all duration-200 hover:scale-[1.02] cursor-pointer flex flex-col overflow-hidden h-full"
+          >
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 bg-[#F4F7F6] rounded-lg flex items-center justify-center">
+                  <item.icon className="w-4 h-4 text-[#FF5722]" />
+                </div>
+                <h3 className="font-semibold text-gray-800 text-sm">{item.title}</h3>
+              </div>
+              <ArrowRight className="w-4 h-4 text-gray-300" />
             </div>
-            <h3 className="font-semibold text-gray-800 text-sm">{item.title}</h3>
-          </div>
-          {item.content}
-        </motion.div>
+            {item.content}
+          </motion.div>
+        </Link>
       ))}
     </div>
   );

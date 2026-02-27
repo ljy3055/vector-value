@@ -41,9 +41,12 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
       </div>
 
       {/* Main Content - flex-1, auto-fills remaining space */}
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0">
         <Header />
-        <main className="flex-1 overflow-hidden">
+        <main
+          className="flex-1 overflow-hidden"
+          style={{ height: "calc(100vh - 136px)" }}
+        >
           {children}
         </main>
       </div>

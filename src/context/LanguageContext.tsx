@@ -12,6 +12,7 @@ interface LanguageContextType {
 
 const translations: Record<Language, Record<string, string>> = {
   en: {
+    "nav.dashboard": "Dashboard",
     "nav.profile": "Profile",
     "nav.projects": "Projects",
     "nav.buz-insights": "Buz-Insights",
@@ -31,13 +32,14 @@ const translations: Record<Language, Record<string, string>> = {
     "projects.ootd": "ootd-generator",
   },
   zh: {
+    "nav.dashboard": "仪表盘",
     "nav.profile": "个人资料",
     "nav.projects": "项目",
     "nav.buz-insights": "商业洞察",
     "nav.tech-review": "技术复盘",
     "footer.github": "GitHub",
     "header.title": "Vector Value",
-    "header.subtitle": "工程精度，企业家视野",
+    "header.subtitle": "工程师精度，企业家视野",
     "bento.profile": "个人资料",
     "bento.projects": "项目",
     "bento.buz-insights": "商业洞察",
