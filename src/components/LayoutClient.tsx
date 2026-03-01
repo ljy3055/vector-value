@@ -34,7 +34,7 @@ function Header() {
 
 export default function LayoutClient({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex h-screen overflow-hidden bg-[#F4F7F6] p-4 gap-4">
+    <div className="flex h-screen overflow-hidden bg-[#F3EFE9] p-4 gap-4">
       {/* Sidebar - flex child with dynamic width */}
       <div className="shrink-0">
         <Sidebar />

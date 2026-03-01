@@ -22,7 +22,7 @@ export default function ProjectsPage() {
       animate={{ opacity: 1, y: 0 }}
       className="h-full"
     >
-      <div className="bg-white rounded-3xl p-8 shadow-sm h-full overflow-auto">
+      <div className="rounded-3xl p-8 h-full overflow-auto">
         <div className="flex items-center gap-4 mb-8">
           <div className="w-16 h-16 bg-[#F4F7F6] rounded-2xl flex items-center justify-center">
             <FolderKanban className="w-8 h-8 text-[#FF5722]" />

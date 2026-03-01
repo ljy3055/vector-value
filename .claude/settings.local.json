@@ -5,7 +5,8 @@
       "Bash(timeout:*)",
       "Bash(npm install:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(dir:*)"
     ]
   }
 }

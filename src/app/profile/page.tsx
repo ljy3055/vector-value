@@ -13,9 +13,10 @@ export default function ProfilePage() {
       animate={{ opacity: 1, y: 0 }}
       className="h-full"
     >
-      <div className="bg-white rounded-3xl p-6 shadow-sm h-full overflow-auto">
-        {/* Info Card - Top Left */}
-        <div className="flex justify-start mb-8">
+      <div className="rounded-3xl p-6 h-full overflow-auto">
+        {/* 两列布局：个人信息卡 + 理念便当盒 */}
+        <div className="flex gap-6 items-start">
+          {/* Info Card - Left */}
           <div className="flex items-start gap-4 p-4 bg-gray-50 rounded-3xl border border-[#FF5722]/20 shadow-sm">
             {/* Avatar - Full Frame */}
             <motion.div
@@ -49,6 +50,17 @@ export default function ProfilePage() {
                   <span className="text-xs">{t("profile.location")}</span>
                 </div>
               </div>
+            </div>
+          </div>
+
+          {/* Philosophy Bento Box - Right (Flat Strip) */}
+          <div className="flex-1 bg-white/80 backdrop-blur-md rounded-3xl py-3 px-4 shadow-sm border border-gray-100 flex items-center">
+            <div className="border-l-4 border-orange-600 pl-3">
+              <p className="text-lg font-bold text-gray-800">
+                {language === "en"
+                  ? "Operate Yourself as a High-Growth Corporation"
+                  : "把自己当成一家公司来经营"}
+              </p>
             </div>
           </div>
         </div>

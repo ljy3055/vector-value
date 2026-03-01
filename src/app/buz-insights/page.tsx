@@ -13,7 +13,7 @@ export default function BuzInsightsPage() {
       animate={{ opacity: 1, y: 0 }}
       className="h-full"
     >
-      <div className="bg-white rounded-3xl p-8 shadow-sm h-full flex items-center justify-center">
+      <div className="rounded-3xl p-8 h-full flex items-center justify-center">
         <div className="text-center">
           <div className="w-20 h-20 bg-[#F4F7F6] rounded-2xl flex items-center justify-center mx-auto mb-6">
             <Lightbulb className="w-10 h-10 text-[#FF5722]" />
